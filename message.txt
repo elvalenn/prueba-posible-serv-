@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORTUNA RP - Explora tu Destino</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind para usar el color principal del tema -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rp-dark': '#0f0f0f',
+                        'rp-accent': '#FFD700', // Dorado/Amarillo brillante para acentos
+                        'rp-online': '#10b981', // Verde esmeralda para el estado online
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Impact', 'Arial Black', 'sans-serif'], // Fuente de alto impacto para el título principal
+                    },
+                    backgroundImage: {
+                        // Un gradiente oscuro para simular profundidad y ocultar la ausencia de una imagen de fondo
+                        'hero-pattern': 'radial-gradient(ellipse at center, rgba(15, 15, 15, 0.9) 0%, rgba(0, 0, 0, 1) 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Estilos personalizados para el look and feel del juego -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        .hero-bg {
+            /* Simula el fondo oscuro con un toque de ciudad */
+            background-color: #000;
+            background-image: url('https://placehold.co/1920x1080/0d0d0d/1a1a1a?text=Ciudad+Nocturna+RP+Placeholder');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .hero-overlay {
+            /* Capa para hacer el texto legible y mantener la oscuridad */
+            background-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 30%, rgba(0, 0, 0, 0.5) 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .title-text {
+            font-size: 8rem; /* Tamaño grande para desktop */
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            line-height: 0.9;
+        }
+
+        @media (max-width: 1024px) {
+            .title-text {
+                font-size: 5rem;
+            }
+        }
+        @media (max-width: 640px) {
+            .title-text {
+                font-size: 3rem;
+            }
+        }
+
+    </style>
+    <!-- Iconos de Redes Sociales (Font Awesome - solo para demo) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body class="bg-rp-dark text-white font-sans">
+
+    <!-- Sección Principal (Header y Hero) -->
+    <header class="hero-bg">
+        <div class="hero-overlay p-4 lg:p-6 flex flex-col justify-between">
+
+            <!-- Barra de Navegación Superior -->
+            <nav class="flex justify-between items-center z-10">
+                <!-- Logo y Título -->
+                <div class="flex items-center space-x-4">
+                    <span class="text-3xl font-extrabold text-rp-accent tracking-wider">F<span class="text-white">RP</span></span>
+                    <ul class="hidden lg:flex space-x-6 text-sm font-medium text-gray-300">
+                        <li><a href="#" class="hover:text-rp-accent transition duration-200">FORO</a></li>
+                        <li><a href="#" class="hover:text-rp-accent transition duration-200">TIENDA</a></li>
+                        <li><a href="#" class="hover:text-rp-accent transition duration-200">STREAMERS</a></li>
+                        <li><a href="#" class="hover:text-rp-accent transition duration-200">NOVEDADES</a></li>
+                    </ul>
+                </div>
+
+                <!-- Online Counter y Idioma -->
+                <div class="flex items-center space-x-6">
+                    <!-- Contador Online -->
+                    <div class="flex items-center bg-gray-800/70 py-1 px-3 rounded-full shadow-lg">
+                        <span class="h-3 w-3 bg-rp-online rounded-full mr-2 animate-pulse"></span>
+                        <span id="online-counter" class="text-lg font-bold">1148</span>
+                        <span class="text-xs ml-1 text-gray-400">ONLINE</span>
+                    </div>
+                    <!-- Selector de Idioma -->
+                    <div class="hidden sm:flex items-center text-sm text-gray-300">
+                        <i class="fas fa-globe mr-2"></i> Español
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Contenido Principal del Hero -->
+            <div class="flex flex-col lg:flex-row justify-between items-center lg:items-end w-full mt-20 lg:mt-0">
+
+                <!-- Columna Izquierda (Información y Título) -->
+                <div class="flex-1 text-center lg:text-left mb-10 lg:mb-0">
+                    <!-- Subtítulo de Información -->
+                    <p class="text-gray-400 text-sm mb-4 tracking-widest uppercase">
+                        El servidor de rol de la próxima generación
+                    </p>
+                    
+                    <!-- Título Principal -->
+                    <h1 class="title-text font-display text-white uppercase" style="font-family: 'Impact', 'Arial Black', sans-serif;">
+                        FORTUNA<br>RP
+                    </h1>
+
+                    <!-- Descripción Corta -->
+                    <p class="text-gray-300 max-w-lg mt-4 text-lg">
+                        Un mar de jugadores. <br>
+                        Juega con **miles** de usuarios en línea ahora mismo y forja tu propia historia.
+                    </p>
+
+                    <!-- Botón de Acción -->
+                    <div class="mt-8">
+                        <a href="#" class="inline-block py-3 px-10 bg-rp-accent text-rp-dark font-extrabold text-xl rounded-lg shadow-2xl hover:bg-yellow-400 transform hover:scale-105 transition duration-300">
+                            JUGAR AHORA
+                        </a>
+                        <p class="text-xs text-gray-400 mt-2">IP: play.fortunarp.com</p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha (Foco y Redes Sociales) -->
+                <div class="flex-shrink-0 flex flex-col items-center lg:items-end space-y-4">
+                    
+                    <!-- Lema / Foco -->
+                    <div class="bg-gray-800/80 p-6 rounded-xl max-w-xs text-right shadow-xl border-t border-rp-accent/50">
+                        <h2 class="text-xl font-bold text-rp-accent mb-2">Explora tu Destino</h2>
+                        <p class="text-gray-300 text-sm">
+                            Desde humildes inicios hasta el imperio delictivo, cada decisión forja tu leyenda. Personaliza propiedades, vehículos y el destino de tu personaje.
+                        </p>
+                    </div>
+
+                    <!-- Botones de Redes Sociales -->
+                    <div class="flex space-x-4 pt-4">
+                        <a href="#" target="_blank" class="w-10 h-10 flex items-center justify-center bg-gray-800/80 text-white rounded-full hover:bg-rp-accent hover:text-rp-dark transition duration-300" title="Discord">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" target="_blank" class="w-10 h-10 flex items-center justify-center bg-gray-800/80 text-white rounded-full hover:bg-rp-accent hover:text-rp-dark transition duration-300" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" target="_blank" class="w-10 h-10 flex items-center justify-center bg-gray-800/80 text-white rounded-full hover:bg-rp-accent hover:text-rp-dark transition duration-300" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Indicador de Scroll (al estilo de la imagen) -->
+            <div class="text-center pb-4 pt-10">
+                <p class="text-sm text-gray-500 animate-pulse">
+                    Desplázate para descubrir más <i class="fas fa-chevron-down ml-2"></i>
+                </p>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Sección de Características Destacadas -->
+    <section class="py-16 bg-rp-dark px-4 sm:px-8 lg:px-16 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-extrabold text-center mb-12 text-white">Nuestras Características Únicas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Característica 1 -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border-b-4 border-rp-accent hover:shadow-rp-accent/30 transition duration-300 transform hover:-translate-y-1">
+                    <i class="fas fa-handcuffs text-4xl text-rp-accent mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Rol Legal e Ilegal</h3>
+                    <p class="text-gray-400">Elige tu camino: sé un oficial de policía, un médico honesto, o lidera el crimen organizado más temido de la ciudad.</p>
+                </div>
+
+                <!-- Característica 2 -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border-b-4 border-rp-accent hover:shadow-rp-accent/30 transition duration-300 transform hover:-translate-y-1">
+                    <i class="fas fa-car text-4xl text-rp-accent mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Sistema de Economía Realista</h3>
+                    <p class="text-gray-400">Compra, vende y personaliza vehículos únicos. La economía dinámica requiere esfuerzo y estrategia para prosperar.</p>
+                </div>
+
+                <!-- Característica 3 -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border-b-4 border-rp-accent hover:shadow-rp-accent/30 transition duration-300 transform hover:-translate-y-1">
+                    <i class="fas fa-home text-4xl text-rp-accent mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Propiedades Personalizables</h3>
+                    <p class="text-gray-400">Adquiere y decora propiedades a tu gusto, desde apartamentos de lujo hasta guaridas secretas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-6 text-center text-gray-500 text-sm border-t border-gray-800">
+        <p>&copy; 2025 FORTUNA RP. Todos los derechos reservados.</p>
+        <p class="mt-1">Diseñado para la comunidad de Roleplay.</p>
+    </footer>
+
+    <script>
+        // JS para el contador de jugadores, se actualizará cada 5 segundos
+        const onlineCounter = document.getElementById('online-counter');
+
+        function updateOnlineCounter() {
+            // Simula un número entre 1100 y 1300
+            const min = 1100;
+            const max = 1300;
+            const currentCount = parseInt(onlineCounter.textContent, 10);
+            
+            // Crea una pequeña variación positiva o negativa
+            const newCount = currentCount + (Math.random() > 0.5 ? 1 : -1) * Math.floor(Math.random() * 5);
+            
+            // Asegura que el número se mantenga dentro de los límites
+            onlineCounter.textContent = Math.min(Math.max(newCount, min), max);
+        }
+
+        // Actualiza el contador cada 5 segundos
+        setInterval(updateOnlineCounter, 5000);
+
+        // Inicializa el contador con un valor aleatorio al cargar la página
+        window.onload = function() {
+            const initialCount = Math.floor(Math.random() * (1300 - 1100 + 1)) + 1100;
+            onlineCounter.textContent = initialCount;
+        };
+    </script>
+</body>
+</html>
